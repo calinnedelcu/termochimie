@@ -539,4 +539,95 @@
     intro: T.callout('key', '<b>Indicii în text:</b> se degajă căldură, temperatura crește, flacără, răcire necesară ⟹ <b>exotermă</b> ($Q$ la produși, $ΔH < 0$). Trebuie încălzit permanent, temperatura scade ⟹ <b>endotermă</b> ($Q$ la reactanți, $ΔH > 0$). Ecuația trebuie să fie și <b>echilibrată</b>.'),
     original: descOriginal, make: descMake
   });
+
+  /* =====================================================
+     13. Neutralizare: căldura degajată și concentrațiile molare ale soluțiilor
+     ===================================================== */
+  function nr(a, b, t) { return Math.abs(a - b) <= (t || 1e-6) * Math.max(1, Math.abs(b)); }
+  function neat(c) { return Math.abs(c * 100 - Math.round(c * 100)) < 1e-6; }   // concentrații cu cel mult două zecimale
+  var DN = 57.27;   // kJ pe mol de apă formată (se dă în enunț)
+  var ACN = [{ f: 'HCl', salt: 'NaCl' }, { f: 'HNO3', salt: 'NaNO3' }];
+  var CHIPS_N = ['concentrația molară $c = (ν)//(V)$ (cu $V$ în litri)', '1 L = 1000 mL', '1 kJ = 1000 J'];
+  function neutEq(a) { return '<div class="eqn exo">[[NaOH(aq) + ' + a.f + '(aq) -> ' + a.salt + '(aq) + H2O(l) + 57,27 kJ]]</div>'; }
+  var pickC = function (R, list) { return R.pick(list); };
+
+  /* un amestec NaOH + acid monoprotic: se dau volumele și căldura, se cer concentrațiile */
+  function neutBuild(a, n, V1, V2, original) {
+    var Q = T.round(n * DN * 1000, 1), c1 = n / (V1 / 1000), c2 = n / (V2 / 1000), acid = C(a.f);
+    var stmt = '<p>Neutralizarea unui acid tare cu o bază tare este descrisă de ecuația termochimică:</p>' + neutEq(a) +
+      '<p>Prin amestecarea a <b>' + V1 + ' mL</b> soluție de NaOH cu <b>' + V2 + ' mL</b> soluție de ' + acid + ' se degajă <b>' + N(Q, 1) + ' J</b>.</p>' +
+      (original ? qp('a', 'Determinați concentrațiile molare ale celor două soluții, știind că acestea se consumă integral.')
+        : qp('a', 'Calculați cantitatea de apă formată (în moli).') + qp('b', 'Determinați concentrația molară a soluției de NaOH, știind că aceasta se consumă integral.') + qp('c', 'Determinați concentrația molară a soluției de ' + acid + ', știind că aceasta se consumă integral.'));
+    return {
+      tag: 'la test la F', statement: stmt, data: CHIPS_N,
+      method: 'Căldura se dă pe mol de apă formată: $ν(H_2O) = (Q)//(57,27)$ (cu $Q$ în kJ). Acidul și baza reacționează 1 : 1, deci același număr de moli în fiecare soluție. Apoi $c = (ν)//(V)$, cu volumul în litri.',
+      check: function () { return nr(c1 * V1 / 1000 * DN * 1000, Q, 1e-3) && nr(c2 * V2 / 1000, n); },
+      parts: [
+        { id: 'a', ask: (original ? 'Pasul 1 — ' : '') + 'cantitatea de apă formată', a: n, unit: 'mol', dec: 3, tol: 0.012, steps: ['$Q = ' + N(Q, 1) + ' J = ' + N(Q / 1000, 4) + ' kJ$.', 'Pe ecuație, la $1 mol$ de apă se degajă $57,27 kJ$ ⟹ $ν(H_2O) = (' + N(Q / 1000, 4) + ')//(57,27) = <b>' + N(n, 3) + ' mol</b>$.'] },
+        { id: 'b', ask: (original ? 'Răspuns 1 — ' : '') + 'concentrația molară a soluției de NaOH', a: c1, unit: 'mol/L', dec: 3, tol: 0.012, steps: ['Raport 1 : 1 și consum integral ⟹ $ν(NaOH) = ' + N(n, 3) + ' mol$.', '$V = ' + V1 + ' mL = ' + N(V1 / 1000, 3) + ' L$.', '$c = (ν)//(V) = (' + N(n, 3) + ')//(' + N(V1 / 1000, 3) + ') = <b>' + N(c1, 3) + ' mol/L</b>$.'] },
+        { id: 'c', ask: (original ? 'Răspuns 2 — ' : '') + 'concentrația molară a soluției de ' + acid, a: c2, unit: 'mol/L', dec: 3, tol: 0.012, steps: ['Raport 1 : 1 și consum integral ⟹ $ν$(' + acid + ') $= ' + N(n, 3) + ' mol$.', '$V = ' + V2 + ' mL = ' + N(V2 / 1000, 3) + ' L$.', '$c = (' + N(n, 3) + ')//(' + N(V2 / 1000, 3) + ') = <b>' + N(c2, 3) + ' mol/L</b>$.'] }
+      ]
+    };
+  }
+  function neutOriginal() { return neutBuild(ACN[1], 0.24, 300, 200, true); }
+
+  /* H2SO4 + 2NaOH: ecuația din caiet (114,6 kJ pentru 2 mol de apă) */
+  function neutDi(R) {
+    var k = R.pick([0.02, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3]), V1, V2, c1, c2;
+    do { V1 = R.pick([100, 150, 200, 250, 300, 400, 500]); V2 = R.pick([100, 150, 200, 250, 300, 400, 500]); c1 = 2 * k / (V1 / 1000); c2 = k / (V2 / 1000); } while (c1 < 0.1 || c1 > 5 || c2 < 0.1 || c2 > 5 || !neat(c1) || !neat(c2));
+    var Q = T.round(k * 114.6, 3);
+    return {
+      tag: 'la test la F',
+      statement: '<p>Neutralizarea hidroxidului de sodiu cu acid sulfuric este descrisă de ecuația termochimică:</p><div class="eqn exo">[[2NaOH(aq) + H2SO4(aq) -> Na2SO4(aq) + 2H2O(l) + 114,6 kJ]]</div>' +
+        '<p>Prin amestecarea a <b>' + V1 + ' mL</b> soluție de NaOH cu <b>' + V2 + ' mL</b> soluție de [[H2SO4]] se degajă <b>' + N(Q, 3) + ' kJ</b>.</p>' +
+        qp('a', 'Calculați cantitatea de acid sulfuric (în moli) care a reacționat.') + qp('b', 'Calculați cantitatea de NaOH (în moli) care a reacționat.') +
+        qp('c', 'Determinați concentrația molară a soluției de NaOH.') + qp('d', 'Determinați concentrația molară a soluției de [[H2SO4]], știind că ambele soluții se consumă integral.'),
+      data: CHIPS_N,
+      method: 'Pe ecuație, $1 mol$ de $H_2SO_4$ (cu $2 mol$ de NaOH) degajă $114,6 kJ$. Din $Q$ afli moli de acid, apoi moli de NaOH (dublu). Apoi $c = (ν)//(V)$, cu volumul în litri.',
+      check: function () { return nr(k * 114.6, Q, 1e-3) && nr(c1 * V1 / 1000, 2 * k) && nr(c2 * V2 / 1000, k); },
+      parts: [
+        { id: 'a', ask: 'Cantitatea de H₂SO₄', a: k, unit: 'mol', dec: 3, tol: 0.012, steps: ['Pe ecuație: $1 mol$ [[H2SO4]] ↔ $114,6 kJ$.', '$ν = (' + N(Q, 3) + ')//(114,6) = <b>' + N(k, 3) + ' mol</b>$.'] },
+        { id: 'b', ask: 'Cantitatea de NaOH', a: 2 * k, unit: 'mol', dec: 3, tol: 0.012, steps: ['Pe ecuație, la $1 mol$ [[H2SO4]] reacționează $2 mol$ NaOH ⟹ $ν(NaOH) = 2 · ' + N(k, 3) + ' = <b>' + N(2 * k, 3) + ' mol</b>$.'] },
+        { id: 'c', ask: 'Concentrația molară a soluției de NaOH', a: c1, unit: 'mol/L', dec: 3, tol: 0.012, steps: ['$V = ' + V1 + ' mL = ' + N(V1 / 1000, 3) + ' L$.', '$c = (' + N(2 * k, 3) + ')//(' + N(V1 / 1000, 3) + ') = <b>' + N(c1, 3) + ' mol/L</b>$.'] },
+        { id: 'd', ask: 'Concentrația molară a soluției de H₂SO₄', a: c2, unit: 'mol/L', dec: 3, tol: 0.012, steps: ['$V = ' + V2 + ' mL = ' + N(V2 / 1000, 3) + ' L$.', '$c = (' + N(k, 3) + ')//(' + N(V2 / 1000, 3) + ') = <b>' + N(c2, 3) + ' mol/L</b>$.'] }
+      ]
+    };
+  }
+
+  /* se dau concentrațiile și un volum; se cer volumul celeilalte soluții și căldura */
+  function neutVol(R) {
+    var a = R.pick(ACN), c1, V1, c2, V2, n;
+    do { c1 = R.pick([0.5, 0.8, 1, 1.2, 1.5, 2]); V1 = R.pick([100, 150, 200, 250, 300, 400, 500]); c2 = R.pick([0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.5]); n = c1 * V1 / 1000; V2 = n / c2 * 1000; } while (Math.abs(V2 - Math.round(V2)) > 1e-6 || V2 < 50 || V2 > 1000);
+    var Q = T.round(n * DN * 1000, 1), acid = C(a.f);
+    return {
+      tag: 'la test la F',
+      statement: '<p>Neutralizarea unui acid tare cu o bază tare este descrisă de ecuația termochimică:</p>' + neutEq(a) +
+        '<p>Se amestecă <b>' + V1 + ' mL</b> soluție de NaOH de concentrație <b>' + N(c1, 2) + ' mol/L</b> cu o soluție de ' + acid + ' de concentrație <b>' + N(c2, 2) + ' mol/L</b>, cele două soluții consumându-se integral.</p>' +
+        qp('a', 'Calculați cantitatea de NaOH din soluție (în moli).') + qp('b', 'Calculați volumul soluției de ' + acid + ' (în mL).') + qp('c', 'Calculați cantitatea de căldură degajată (în J).'),
+      data: CHIPS_N,
+      method: '$ν = c · V$ (cu $V$ în litri). Raport 1 : 1 ⟹ același număr de moli de acid. Căldura: $Q = ν · 57,27$ kJ (pe mol de apă formată).',
+      check: function () { return nr(c2 * V2 / 1000, n) && nr(n * DN * 1000, Q, 1e-3); },
+      parts: [
+        { id: 'a', ask: 'Cantitatea de NaOH', a: n, unit: 'mol', dec: 3, tol: 0.012, steps: ['$V = ' + V1 + ' mL = ' + N(V1 / 1000, 3) + ' L$.', '$ν = c · V = ' + N(c1, 2) + ' · ' + N(V1 / 1000, 3) + ' = <b>' + N(n, 3) + ' mol</b>$.'] },
+        { id: 'b', ask: 'Volumul soluției de ' + acid, a: V2, unit: 'mL', dec: 1, tol: 0.012, steps: ['Raport 1 : 1 ⟹ $ν$(' + acid + ') $= ' + N(n, 3) + ' mol$.', '$V = (ν)//(c) = (' + N(n, 3) + ')//(' + N(c2, 2) + ') = ' + N(V2 / 1000, 4) + ' L = <b>' + N(V2, 1) + ' mL</b>$.'] },
+        { id: 'c', ask: 'Căldura degajată', a: Q, unit: 'J', dec: 1, tol: 0.012, steps: ['$ν(H_2O) = ' + N(n, 3) + ' mol$ (câte un mol de apă la un mol de NaOH).', '$Q = ' + N(n, 3) + ' · 57,27 = ' + N(n * DN, 3) + ' kJ = <b>' + N(Q, 1) + ' J</b>$.'] }
+      ]
+    };
+  }
+  function neutMake(seed, level) {
+    var R = T.rng(seed);
+    if (level === 1) {
+      var a = R.pick(ACN), n, V1, V2, c1, c2;
+      do { n = R.pick([0.02, 0.04, 0.05, 0.06, 0.08, 0.1, 0.12, 0.15, 0.16, 0.2, 0.24, 0.25, 0.3, 0.4, 0.5]); V1 = R.pick([100, 150, 200, 250, 300, 400, 500]); V2 = R.pick([100, 150, 200, 250, 300, 400, 500]); c1 = n / (V1 / 1000); c2 = n / (V2 / 1000); } while (c1 < 0.1 || c1 > 5 || c2 < 0.1 || c2 > 5 || !neat(c1) || !neat(c2));
+      return neutBuild(a, n, V1, V2, false);
+    }
+    return level === 2 ? neutDi(R) : neutVol(R);
+  }
+  reg({
+    badge: 'la test la F', id: 'neutralizare', short: 'Neutralizare + concentrații', title: 'Căldura de neutralizare și concentrațiile soluțiilor',
+    blurb: 'Din căldura degajată afli moli de apă formată, apoi concentrațiile molare ale soluțiilor care se consumă integral (sau volumul și căldura).',
+    skill: '$c = (ν)//(V)$ · $Q = ν · ΔH$ · mL ↔ L', originalLabel: 'Model rezolvat',
+    intro: T.callout('key', '<b>Amintire:</b> concentrația molară $c = (ν)//(V)$ (mol/L), cu volumul în <b>litri</b> ($1 L = 1000 mL$). Căldura de neutralizare se dă <b>pe mol de apă formată</b>. Dacă acidul și baza se consumă integral, ele reacționează în raportul din ecuație (la acid monoprotic și NaOH: 1 : 1).'),
+    original: neutOriginal, make: neutMake
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

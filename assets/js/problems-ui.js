@@ -14,6 +14,7 @@
     o = o || {};
     var mode = o.mode || 'instant';
     var el = T.h('div', { class: 'prob-card' });
+    if (inst.tag) el.append(T.h('div', { class: 'prob-tag', text: inst.tag }));
     el.append(T.h('div', { class: 'prob-statement', html: inst.statement }));
     if (inst.data && inst.data.length) {
       el.append(T.h('div', { class: 'prob-data' }, [T.h('span', { class: 'prob-data-l', text: 'Se cunosc:' })].concat(inst.data.map(function (d) { return T.h('span', { class: 'chip', html: d }); }))));

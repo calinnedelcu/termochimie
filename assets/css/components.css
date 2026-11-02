@@ -221,6 +221,8 @@ figure.fig figcaption { padding: 6px 8px 2px; font-size: .88rem; color: var(--in
 .prob-statement .eqn { margin: 10px 0; }
 .prob-data { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 4px; }
 .prob-data .chip { background: var(--paper-2); font-weight: 560; }
+.prob-tag { display: inline-block; margin: 0 0 10px; padding: 3px 11px; border-radius: 999px; background: var(--hl); color: var(--ink); font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
+.lcard .ptag { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: var(--hl); color: var(--ink); font-size: .72rem; font-weight: 700; vertical-align: middle; }
 .prob-data-l { align-self: center; font-weight: 650; color: var(--ink-2); font-size: .94rem; }
 .prob-parts { margin-top: 8px; }
 .prob-part { padding: 12px 0; border-top: 1px dashed var(--line-2); }

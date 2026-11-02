@@ -18,7 +18,7 @@ python3 -m http.server 8000
 | Secțiune | Ce găsești |
 | --- | --- |
 | **Lecții (12)** | explicații scurte, ilustrații animate și simulări interactive, mini-verificări, „Reține din lecție” și un quiz la fiecare lecție |
-| **Probleme (12 tipuri)** | tipurile 1–7: problemele din caiet, cu enunțul ca în manual, rezolvate pas cu pas + variații la 4 niveluri (ușor / mediu / dificil / foarte greu: amestecuri, reacții cuplate, mărimi cerute „invers”, lanțuri Hess → ΔH_f, identificarea unei hidrocarburi, dehidrogenarea avansată); tipurile 8–12: exerciții pe noțiunile din caiet (model rezolvat + variații), cu numere noi la fiecare apăsare |
+| **Probleme (13 tipuri)** | tipurile 1–7: problemele din caiet, cu enunțul ca în manual, rezolvate pas cu pas + variații la 4 niveluri (ușor / mediu / dificil / foarte greu: amestecuri, reacții cuplate, mărimi cerute „invers”, lanțuri Hess → ΔH_f, identificarea unei hidrocarburi, dehidrogenarea avansată); tipurile 8–13: exerciții pe noțiunile din caiet (inclusiv neutralizarea cu concentrații molare) (model rezolvat + variații), cu numere noi la fiecare apăsare |
 | **Cartonașe** | definiții și reguli din caiet, cu repetiție (cele nestăpânite revin mai des) |
 | **Test** | întrebări + probleme generate aleatoriu, cronometru opțional, scor și rezolvări |
 | **Formule** | toate formulele și regulile pe o pagină (se poate printa) |

@@ -7,7 +7,7 @@ const base = require('path').join(__dirname, '..', 'assets', 'js') + '/';
 ['core','ui','svgs','widgets-basic','widgets-calor','widgets-react','widgets-energy','widgets-hess','data-quiz','data-cards','problems','problems2','problems-hard-1','problems-hard-2','problems-hard-3'].forEach(f => require(base + f + '.js'));
 const T = global.T;
 let errors = 0, checked = 0;
-const bad = /NaN|undefined|Infinity|\[object|null/;
+const bad = /\bNaN\b|undefined|Infinity|\[object|null/;
 function fail(msg) { errors++; if (errors < 40) console.log('✗', msg); }
 function checkStr(s, where) { if (typeof s !== 'string') return fail(where + ': nu e string'); if (bad.test(s)) fail(where + ': conține ' + s.match(bad)[0] + ' → ' + s.slice(0, 160)); try { T.rich(s); } catch (e) { fail(where + ': rich() a eșuat ' + e.message); } }
 function checkInst(inst, id, tag) {

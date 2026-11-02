@@ -66,7 +66,7 @@
     h += '<h2>Probleme, pe tipuri</h2><div class="cardgrid">';
     T.problemOrder.forEach(function (id, i) {
       var p = T.problems[id], ok = T.store.get('prob.' + id + '.ok', 0), tot = T.store.get('prob.' + id + '.tot', 0);
-      h += '<a class="lcard" href="#/probleme/' + id + '"><span class="ln">Tip ' + (i + 1) + '</span><b>' + p.title + '</b><span class="sub">' + p.blurb + '</span>' +
+      h += '<a class="lcard" href="#/probleme/' + id + '"><span class="ln">Tip ' + (i + 1) + (p.badge ? '<span class="ptag">' + p.badge + '</span>' : '') + '</span><b>' + p.title + '</b><span class="sub">' + p.blurb + '</span>' +
         '<span class="st">' + (tot ? ok + '/' + tot + ' corecte' : '') + '</span></a>';
     });
     h += '</div>';
@@ -120,7 +120,7 @@
   /* ---------- probleme ---------- */
   function problemsHub() {
     var h = '<div class="page"><div class="kicker">Exersare</div><h1>Probleme și variații</h1>' +
-      '<p class="lead">Tipurile 1–7 pornesc de la <b>problemele din caiet</b>, rezolvate pas cu pas, și continuă cu <b>variații cu numere noi</b> la patru niveluri: ușor, mediu, dificil și <b>foarte greu</b> (probleme lungi, cu mai multe etape legate între ele). Tipurile 8–12 sunt exerciții pe noțiunile din caiet, cu un model rezolvat și variații. Enunțurile sunt scrise ca în manual („Calculați…”, „Precizați…”, „Alegeți și subliniați varianta corectă”).</p>' +
+      '<p class="lead">Tipurile 1–7 pornesc de la <b>problemele din caiet</b>, rezolvate pas cu pas, și continuă cu <b>variații cu numere noi</b> la patru niveluri: ușor, mediu, dificil și <b>foarte greu</b> (probleme lungi, cu mai multe etape legate între ele). Tipurile 8–13 sunt exerciții pe noțiunile din caiet, cu un model rezolvat și variații. Enunțurile sunt scrise ca în manual („Calculați…”, „Precizați…”, „Alegeți și subliniați varianta corectă”).</p>' +
       T.callout('tip', 'Metoda sigură: scrie datele, scrie ecuația, alege <b>proporția</b> sau formula potrivită, abia apoi calculează. Verifică mereu <b>unitățile</b> (J ↔ kJ, cal ↔ kcal, g ↔ kg) și <b>semnul</b>.') +
       '<div class="plist">';
     T.problemOrder.forEach(function (id, i) {
@@ -135,7 +135,7 @@
     var p = T.problems[id];
     if (!p) return problemsHub();
     var i = T.problemOrder.indexOf(id), prev = T.problems[T.problemOrder[i - 1]], next = T.problems[T.problemOrder[i + 1]];
-    var h = '<div class="page"><div class="kicker">Problema tip ' + (i + 1) + ' din ' + T.problemOrder.length + '</div><h1>' + p.title + '</h1><p class="lead">' + p.blurb + '</p>' +
+    var h = '<div class="page"><div class="kicker">Problema tip ' + (i + 1) + ' din ' + T.problemOrder.length + (p.badge ? ' <span class="ptag">' + p.badge + '</span>' : '') + '</div><h1>' + p.title + '</h1><p class="lead">' + p.blurb + '</p>' +
       (p.intro ? p.intro : '') + T.PR(id) +
       '<div class="nav-foot">' + (prev ? '<a class="btn" href="#/probleme/' + prev.id + '">← ' + prev.short + '</a>' : '<a class="btn" href="#/probleme">← Toate problemele</a>') +
       (next ? '<a class="btn" href="#/probleme/' + next.id + '">' + next.short + ' →</a>' : '<a class="btn primary" href="#/test">Fă un test →</a>') + '</div></div>';

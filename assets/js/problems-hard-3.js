@@ -181,7 +181,51 @@
     };
   }
 
-  reg('hess', [hessHard, hessUnknown, hessChain, hessLadder]);
+
+  /* 6e. Hess cu date în kcal și patru ecuații: clorurarea unui alcan; se cere efectul termic (ca la un test de termochimie) */
+  var KC = { co2: -94.05, h2o: -68.32, hcl: -22.06 };   // kcal/mol
+  var CHL = [
+    { x: 1, rh: 'CH4(g)', rc: 'CH3Cl(g)', nr: 'metan', hfh: -17.89, hfc: -19.60 },
+    { x: 2, rh: 'C2H6(g)', rc: 'C2H5Cl(g)', nr: 'etan', hfh: -20.24, hfc: -26.8 }
+  ];
+  function hessKcal(R) {
+    var c = R.pick(CHL), x = c.x;
+    var e1 = { L: [[1, c.rh], [(3 * x + 1) / 2, 'O2(g)']], R: [[x, 'CO2(g)'], [x + 1, 'H2O(l)']], dH: T.round(x * KC.co2 + (x + 1) * KC.h2o - c.hfh, 2), m: 1 };
+    var e2 = { L: [[1, c.rc], [1.5 * x, 'O2(g)']], R: [[x, 'CO2(g)'], [x, 'H2O(l)'], [1, 'HCl(g)']], dH: T.round(x * KC.co2 + x * KC.h2o + KC.hcl - c.hfc, 2), m: -1 };
+    var e3 = { L: [[1, 'H2(g)'], [0.5, 'O2(g)']], R: [[1, 'H2O(l)']], dH: KC.h2o, m: -1 };
+    var e4 = { L: [[0.5, 'H2(g)'], [0.5, 'Cl2(g)']], R: [[1, 'HCl(g)']], dH: KC.hcl, m: 2 };
+    var eqs = [e1, e2, e3, e4], target = { L: [[1, c.rh], [1, 'Cl2(g)']], R: [[1, c.rc], [1, 'HCl(g)']] };
+    var dH = T.round(eqs.reduce(function (s, e) { return s + e.m * e.dH; }, 0), 2), ord = R.shuffle([0, 1, 2, 3]);
+    var lab = function (i) { return '(' + (ord.indexOf(i) + 1) + ')'; };
+    var V = R.pick([11.2, 22.4, 44.8, 67.2, 112]), Qd = V / VM * Math.abs(dH), dHkJ = dH * 4.18;
+    var plain = function (e) { return { L: e.L, R: e.R }; };
+    var nm = c.nr;
+    return {
+      tag: 'la test la F',
+      statement: '<p>Se dau următoarele date termochimice:</p>' +
+        ord.map(function (j, k) { return '<p style="margin:.3em 0">(' + (k + 1) + ') ' + T.hessEqStr(plain(eqs[j])) + ' &nbsp; $ΔH_' + (k + 1) + ' = ' + N(eqs[j].dH, 2) + ' kcal$</p>'; }).join('') +
+        qline('a', 'Determinați efectul termic al reacției:') + '<div class="eqn">' + T.hessEqStr(target) + '</div>' +
+        qline('b', 'Precizați dacă reacția este exotermă sau endotermă.') + qline('c', 'Exprimați efectul termic de la a) în kJ.') +
+        qline('d', 'Calculați cantitatea de căldură (în kcal) degajată la clorurarea a <b>' + N(V, 1) + ' L</b> (c.n.) de ' + nm + ', considerând că reacția este totală.'),
+      data: ['1 cal = 4,18 J', '$V_m = 22,4 L/mol$ (c.n.)'],
+      method: 'Fiecare substanță din țintă se caută în ecuațiile date; ce nu apare în țintă (O₂, CO₂, H₂O, H₂) trebuie să se simplifice la adunare. Înmulțești și inversezi ecuațiile, apoi aplici aceiași multiplicatori valorilor ΔH.',
+      check: function () { return T.sameNet(T.netOf(eqs, eqs.map(function (e) { return e.m; })), T.targetNet(target)) && near(dH, eqs.reduce(function (s, e) { return s + e.m * e.dH; }, 0)) && dH < 0; },
+      parts: [
+        { id: 'a', ask: 'Efectul termic (ΔH) al reacției', a: dH, unit: 'kcal', dec: 2, tol: 0.006, steps: [
+          'Țintă: ' + T.hessEqStr(target) + '. Caut fiecare substanță din țintă în ecuațiile date.',
+          '[[' + c.rh + ']] este reactant în țintă și apare la reactanți în ' + lab(0) + ' ⟹ ' + lab(0) + ' rămâne ca atare (×1).',
+          '[[' + c.rc + ']] este produs în țintă, dar în ' + lab(1) + ' este la reactanți ⟹ ' + lab(1) + ' se <b>inversează</b> (×(−1)).',
+          '[[Cl2]] apare doar în ' + lab(3) + ', cu coeficientul ½, iar în țintă are coeficientul 1 ⟹ ' + lab(3) + ' se înmulțește cu <b>2</b>.',
+          'Substanțele care nu sunt în țintă trebuie să se simplifice. După ' + lab(0) + ' − ' + lab(1) + ' + 2·' + lab(3) + ' mai rămâne apă în exces la produși, pe care o elimină ' + lab(2) + ' inversată (×(−1)). Suma: ' + lab(0) + ' − ' + lab(1) + ' − ' + lab(2) + ' + 2·' + lab(3) + ' = ținta ✓.',
+          '$ΔH = ' + N(e1.dH, 2) + ' − (' + N(e2.dH, 2) + ') − (' + N(e3.dH, 2) + ') + 2·(' + N(e4.dH, 2) + ') = <b>' + N(dH, 2) + ' kcal</b>$.'] },
+        { id: 'b', type: 'mc', ask: 'Reacția este:', opts: ['exotermă', 'endotermă', 'fără efect termic', 'nu se poate stabili'], correct: 0, steps: ['$ΔH = ' + N(dH, 2) + ' kcal < 0$ ⟹ se degajă căldură ⟹ <b>exotermă</b>.'] },
+        { id: 'c', ask: 'Efectul termic, în kJ', a: dHkJ, unit: 'kJ', dec: 1, tol: 0.012, steps: ['$1 kcal = 1000 cal = 1000 · 4,18 J = 4,18 kJ$.', '$ΔH = ' + N(dH, 2) + ' · 4,18 = <b>' + N(dHkJ, 1) + ' kJ</b>$.'] },
+        { id: 'd', ask: 'Căldura degajată la clorurarea a ' + N(V, 1) + ' L de ' + nm, a: Qd, unit: 'kcal', dec: 2, tol: 0.012, steps: ['$ν = (' + N(V, 1) + ')//(22,4) = ' + N(V / VM, 2) + ' mol$ de ' + nm + '.', 'Pe ecuație, la $1 mol$ de ' + nm + ' se degajă $' + N(Math.abs(dH), 2) + ' kcal$.', '$Q = ' + N(V / VM, 2) + ' · ' + N(Math.abs(dH), 2) + ' = <b>' + N(Qd, 2) + ' kcal</b>$.'] }
+      ]
+    };
+  }
+
+  reg('hess', [hessHard, hessUnknown, hessChain, hessLadder, hessKcal]);
 
   /* =====================================================
      7. ΔH din căldurile de formare
@@ -340,5 +384,40 @@
     };
   }
 
-  reg('entalpii-formare', [formMix, formUnknownChain, formWater, formIdentify]);
+
+  /* 7e. alcanul A: ΔH_f dat + căldura degajată la arderea unei cantități date (volum sau masă) → n și identificarea alcanului */
+  function formIdentifyQ(R) {
+    var n = R.pick([1, 2, 3, 4]), hf = { 1: -74.8, 2: -84.7, 3: -103.7, 4: -125.7 }[n], Mn = 14 * n + 2;
+    var water = R.pick(['g', 'g', 'l']), b = water === 'g' ? H2OG : H2OL, wf = 'H2O(' + water + ')', mode = R.pick(['vol', 'vol', 'mass']);
+    var Hc = n * CO2 + (n + 1) * b - hf, nu = R.pick([0.1, 0.2, 0.25, 0.5, 1, 2]), Q = T.round(nu * -Hc, 3);
+    var V = nu * VM, m = nu * Mn, names = ['metan', 'etan', 'propan', 'butan'];
+    var qtyTxt = mode === 'vol' ? '<b>' + N(V, 2) + ' L</b> (c.n.)' : '<b>' + N(m, 2) + ' g</b>';
+    var nSol = mode === 'vol' ? (-Q / nu - b + hf) / (CO2 + b) : (-2 * Q / m - b + hf) / ((CO2 + b) + 14 * Q / m);
+    var ok = Math.abs(nSol - n) < 1e-6, stW = water === 'g' ? 'vapori' : 'lichidă';
+    var eqTxt = '$C_nH_{2n+2} + (3n+1)//(2) O_2 → n CO_2 + (n+1) H_2O$';
+    var pmc = { id: mode === 'vol' ? 'd' : 'b', type: 'mc', ask: 'Alcanul A este:', opts: names, correct: n - 1, steps: ['Pentru $n = ' + n + '$: formula $C_' + n + 'H_' + (2 * n + 2) + '$ ⟹ <b>' + names[n - 1] + '</b>.'] };
+    var pn = {
+      id: mode === 'vol' ? 'c' : 'a', ask: 'Numărul de atomi de carbon (n)', a: n, unit: '', dec: 0, tol: 0.001,
+      steps: mode === 'vol'
+        ? ['Ecuația arderii: ' + eqTxt + ' (apa: ' + stW + ').', '$ΔH = n·ΔH°_f(CO_2) + (n+1)·ΔH°_f(H_2O) − ΔH°_f(A)$ (' + C('O2') + ' este element, $ΔH°_f = 0$).', '$' + N(Hc, 2) + ' = n·(' + N(CO2, 1) + ') + (n+1)·(' + N(b, 1) + ') − (' + N(hf, 1) + ')$ ⟹ $n·(' + N(CO2 + b, 1) + ') = ' + N(Hc - b + hf, 2) + '$.', '$n = (' + N(Hc - b + hf, 2) + ')//(' + N(CO2 + b, 1) + ') = <b>' + n + '</b>$.']
+        : ['Masa molară a alcanului: $M = 14n + 2$ g/mol, deci $ν = (' + N(m, 2) + ')//(14n + 2)$.', '$Q = ν·|ΔH_{ardere}|$, cu $|ΔH_{ardere}| = ' + N(-(CO2 + b), 1) + '·n + ' + N(-b + hf, 1) + '$ kJ/mol (din $ΔH_f$ ale CO₂, H₂O și alcan).', '$' + N(Q, 3) + ' · (14n + 2) = ' + N(m, 2) + ' · (' + N(-(CO2 + b), 1) + '·n + ' + N(-b + hf, 1) + ')$ ⟹ $n·(' + N(14 * Q - m * -(CO2 + b), 3) + ') = ' + N(m * (-b + hf) - 2 * Q, 3) + '$.', '$n = <b>' + n + '</b>$ (verificare: $14·' + n + ' + 2 = ' + Mn + '$ g/mol).']
+    };
+    var parts = mode === 'vol'
+      ? [{ id: 'a', ask: 'Cantitatea de alcan (mol)', a: nu, unit: 'mol', dec: 3, tol: 0.012, steps: ['$ν = (' + N(V, 2) + ')//(22,4) = <b>' + N(nu, 3) + ' mol</b>$.'] },
+         { id: 'b', ask: 'ΔH de ardere a unui mol de alcan', a: Hc, unit: 'kJ/mol', dec: 2, tol: 0.006, steps: ['La $' + N(nu, 3) + ' mol$ se degajă $' + N(Q, 3) + ' kJ$ ⟹ la $1 mol$: $' + N(Q, 3) + ' / ' + N(nu, 3) + ' = ' + N(-Hc, 2) + ' kJ$, deci $ΔH = <b>' + N(Hc, 2) + ' kJ/mol</b>$.'] }, pn, pmc]
+      : [pn, pmc];
+    var lines = mode === 'vol'
+      ? qline('a', 'Calculați cantitatea de alcan (în moli).') + qline('b', 'Determinați variația de entalpie la arderea unui mol de alcan.') + qline('c', 'Determinați numărul $n$ de atomi de carbon din formula alcanului.') + qline('d', 'Identificați alcanul A.')
+      : qline('a', 'Determinați numărul $n$ de atomi de carbon din formula alcanului.') + qline('b', 'Identificați alcanul A.');
+    return {
+      tag: 'la test la F',
+      statement: '<p>Căldura de formare a alcanului A este $ΔH°_f = ' + N(hf, 1) + ' kJ/mol$. Prin arderea în condiții standard a ' + qtyTxt + ' de alcan se degajă <b>' + N(Q, 3) + ' kJ</b>, apa rezultând sub formă de ' + (water === 'g' ? 'vapori' : 'lichid') + '. Se cunosc $ΔH°_f$ [[CO2(g)]] = ' + N(CO2, 1) + ' kJ/mol și $ΔH°_f$ [[' + wf + ']] = ' + N(b, 1) + ' kJ/mol.</p>' + lines,
+      data: ['formula generală a alcanilor: $C_nH_{2n+2}$', 'M(C) = 12 g/mol', 'M(H) = 1 g/mol', '$V_m = 22,4 L/mol$ (c.n.)'],
+      method: mode === 'vol' ? 'Din volum afli moli, apoi căldura pe mol. Scrii ΔH de ardere în funcție de $n$ (câți CO₂ și câte H₂O rezultă) și rezolvi ecuația în $n$.' : 'Aici apare $n$ și în masa molară ($14n + 2$), și în ΔH de ardere: scrii $Q = (m)//(14n+2) · |ΔH|$ și rezolvi ecuația în $n$.',
+      check: function () { return ok && Q > 0; },
+      parts: parts
+    };
+  }
+
+  reg('entalpii-formare', [formMix, formUnknownChain, formWater, formIdentify, formIdentifyQ]);
 })(typeof window !== 'undefined' ? window : globalThis);
