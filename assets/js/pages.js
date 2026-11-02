@@ -66,7 +66,7 @@
     h += '<h2>Probleme, pe tipuri</h2><div class="cardgrid">';
     T.problemOrder.forEach(function (id, i) {
       var p = T.problems[id], ok = T.store.get('prob.' + id + '.ok', 0), tot = T.store.get('prob.' + id + '.tot', 0);
-      h += '<a class="lcard" href="#/probleme/' + id + '"><span class="ln">Tip ' + (i + 1) + (p.badge ? '<span class="ptag">' + p.badge + '</span>' : '') + '</span><b>' + p.title + '</b><span class="sub">' + p.blurb + '</span>' +
+      h += '<a class="lcard" href="#/probleme/' + id + '"><span class="ln">Tip ' + (i + 1) + ((p.badge || p.sideTag) ? '<span class="ptag">' + (p.badge || p.sideTag) + '</span>' : '') + '</span><b>' + p.title + '</b><span class="sub">' + p.blurb + '</span>' +
         '<span class="st">' + (tot ? ok + '/' + tot + ' corecte' : '') + '</span></a>';
     });
     h += '</div>';

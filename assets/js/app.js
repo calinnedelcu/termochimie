@@ -23,7 +23,7 @@
     h += '<a class="nav-a" href="#/probleme" ' + (current === 'probleme' ? 'aria-current="page"' : '') + '><span class="nav-ic">✎</span>Probleme și variații</a>';
     T.problemOrder.forEach(function (id) {
       var p = T.problems[id];
-      h += '<a class="nav-a" style="padding-left:34px;font-size:.88rem" href="#/probleme/' + id + '" ' + (current === 'probleme/' + id ? 'aria-current="page"' : '') + '><span>' + p.short + '</span></a>';
+      h += '<a class="nav-a" style="padding-left:34px;font-size:.88rem" href="#/probleme/' + id + '" ' + (current === 'probleme/' + id ? 'aria-current="page"' : '') + '><span>' + p.short + ((p.badge || p.sideTag) ? ' <small class="ptag">' + (p.badge || p.sideTag) + '</small>' : '') + '</span></a>';
     });
     h += '<a class="nav-a" href="#/cartonase" ' + (current === 'cartonase' ? 'aria-current="page"' : '') + '><span class="nav-ic">▤</span>Cartonașe</a>';
     h += '<a class="nav-a" href="#/test" ' + (current === 'test' ? 'aria-current="page"' : '') + '><span class="nav-ic">✔</span>Test</a>';
