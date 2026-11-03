@@ -156,7 +156,11 @@
             K('why', 'Ca să ajungi de la reactanți la produși poți merge prin elemente: întâi „desfaci” reactanții în elementele lor (inversul formării, deci cu semn schimbat: $−ΔH_f$), apoi formezi produșii din elemente ($+ΔH_f$). Căldura nu depinde de drum (legea lui Hess, lecția 12), de aceea se adună $ΔH_f$ ale produșilor și se scad cele ale reactanților. Elementele au $ΔH_f = 0$, deci nu schimbă nimic în sume.', 'De ce produși minus reactanți?') +
             K('ex', '<b>Problema 8 (ultima pagină din caiet) — arderea a 5 mol de metan:</b> [[CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)]]<div class="formula">$ΔH = [ΔH_f(CO_2) + 2·ΔH_f(H_2O)] − ΔH_f(CH_4)$</div>($ΔH_f(O_2) = 0$, element.) Apoi $|Q| = 5 · |ΔH|$ (în caiet scrie $|Q| = 5·ΔH$; $|Q|$ este modulul căldurii: $ΔH$ e negativ, dar căldura degajată se dă ca număr pozitiv).<br>Exemplu numeric (valorile $ΔH_f$ se dau în enunț): $ΔH_f(CO_2) = −393,5$; $ΔH_f(H_2O, g) = −241,8$; $ΔH_f(CH_4) = −74,8$ kJ/mol ⟹ $ΔH = [−393,5 + 2·(−241,8)] − (−74,8) = −802,3$ kJ; pentru 5 mol: $|Q| = 4011,5$ kJ.') +
             W('formationCalc') +
-            K('warn', 'Atenție: (1) înmulțește fiecare $ΔH_f$ cu <b>coeficientul</b> din ecuație; (2) <b>produși − reactanți</b> (nu invers); (3) elementele au $ΔH_f = 0$.');
+            K('warn', 'Atenție: (1) înmulțește fiecare $ΔH_f$ cu <b>coeficientul</b> din ecuație; (2) <b>produși − reactanți</b> (nu invers); (3) elementele au $ΔH_f = 0$.') +
+            K('note', 'Alcanii au formula generală $C_nH_{2n+2}$: [[CH4]] ($n = 1$), [[C2H6]] ($n = 2$), [[C3H8]] ($n = 3$), [[C4H10]] ($n = 4$). Masa molară: $M = 12n + (2n + 2) = 14n + 2$ g/mol.' +
+              '<div class="formula">$C_nH_{2n+2} + (3n+1)//(2) O_2 → n CO_2 + (n+1) H_2O$</div>' +
+              'Pentru $n = 1$ obții chiar arderea metanului de mai sus. Fiindcă $ΔH_f(O_2) = 0$, coeficientul oxigenului nu intră în calcul: $ΔH = n·ΔH_f(CO_2) + (n+1)·ΔH_f(H_2O) − ΔH_f(alcan)$.' +
+              '<br><b>Cum afli alcanul când nu-i cunoști formula:</b> din căldura degajată și cantitatea arsă obții $ΔH$ pentru 1 mol, îl pui în formula de mai sus și rezolvi ecuația în $n$ (trebuie să iasă număr întreg). Exemplu: $ΔH_f(alcan) = −84,7$ kJ/mol și $ΔH = −1427,7$ kJ/mol, apa rezultând ca vapori ⟹ $−1427,7 = n·(−393,5) + (n+1)·(−241,8) + 84,7$ ⟹ $635,3·n = 1270,6$ ⟹ $n = 2$, adică [[C2H6]] (etanul).', 'Completare — nu e în caiet: alcanii și arderea lor');
         }
       }
     ]

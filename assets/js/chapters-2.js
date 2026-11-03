@@ -56,7 +56,12 @@
             '<div class="eqn exo">[[reactanți -> produși + Q]] &nbsp;,&nbsp; $Q < 0$ (față de sistem)</div>' +
             K('why', 'În ecuație, „+ Q” este <b>cantitatea de căldură degajată</b> (un număr pozitiv, scris la produși). $Q < 0$ este <b>semnul față de sistem</b>: sistemul cedează căldură (lecția 2). Sunt două moduri de a vorbi despre aceeași căldură; mai multe la „Capcana semnului”, în 6.3.', 'De ce „+ Q” în ecuație, dar Q negativ?') +
             K('ex', '<b>Neutralizarea</b> (exemplul din caiet):<div class="eqn">[[2NaOH(aq) + H2SO4(aq) -> Na2SO4(aq) + 2H2O(l) + Q]]</div>La amestecarea soluțiilor: <b>$T_f > T_i$</b> (căldura degajată încălzește soluția).') +
-            '<p>Alte reacții exoterme din caiet, în exerciții: arderea metanului, reacția din exercițiul 4/14 (+ 852 kJ), transformarea glucozei în acid piruvic (+ 483 kJ).</p>';
+            '<p>Alte reacții exoterme din caiet, în exerciții: arderea metanului, reacția din exercițiul 4/14 (+ 852 kJ), transformarea glucozei în acid piruvic (+ 483 kJ).</p>' +
+            K('note', '<b>Căldura de neutralizare</b> este căldura degajată la formarea unui <b>mol de apă</b> prin reacția unui acid cu o bază. La un acid tare cu o bază tare este de aproximativ <b>57 kJ pe mol de apă</b> (în probleme: 57,27 kJ/mol).<ul>' +
+              '<li>Legătura cu exemplul din caiet: ecuația cu [[H2SO4]] formează <b>2 mol</b> de apă și degajă $114,6$ kJ, deci $(114,6)//(2) = 57,3$ kJ pe mol de apă.</li>' +
+              '<li>Cu un mol de apă, ecuația se scrie [[NaOH(aq) + HNO3(aq) -> NaNO3(aq) + H2O(l) + 57,27 kJ]] iar ca variație de entalpie $ΔH = −57,27$ kJ/mol (exotermă, $ΔH < 0$).</li>' +
+              '<li>Pe ecuație: 1 mol NaOH ↔ 1 mol acid ↔ <b>1 mol apă</b> ↔ $57,27$ kJ. Exemplu: se degajă $5727$ J $= 5,727$ kJ ⟹ $ν(H_2O) = (5,727)//(57,27) = 0,1$ mol.</li>' +
+              '<li>De ce e aproape aceeași valoare pentru orice pereche acid tare – bază tare: în soluție ele sunt complet separate în ioni, iar ce se întâmplă de fapt este doar $H^+ + OH^- → H_2O$.</li></ul>', 'Completare — nu e în caiet: căldura de neutralizare');
         }
       },
       {
@@ -139,6 +144,10 @@
             W('moleScale') +
             W('thermoEq') +
             K('ex', '<b>Ce căldură se degajă la arderea a 36 g de carbon?</b> ($M_C = 12$ g/mol)<br>$ν = (36)//(12) = 3$ mol ⟹ $Q = 3 · 393,5 = 1180,5$ kJ.') +
+            K('note', '<b>Concentrația molară</b> $c$ arată câți <b>moli</b> de substanță dizolvată sunt într-un <b>litru</b> de soluție: $c = (ν)//(V)$, unitate <b>mol/L</b> (se mai scrie M: „0,5 M” înseamnă 0,5 mol/L).<ul>' +
+              '<li>Volumul se ia în <b>litri</b>: $1 L = 1000 mL$, deci $V(L) = (V(mL))//(1000)$.</li>' +
+              '<li>De aici: $ν = c · V$ (moli din concentrație și volum) și $V = (ν)//(c)$ (volumul în care se află $ν$ moli).</li></ul>' +
+              'Exemplu: $200 mL$ de soluție $0,5 mol/L$ ⟹ $V = 0,2 L$, $ν = 0,5 · 0,2 = 0,1$ mol. Molii aflați așa se pun apoi pe ecuație, ca la orice calcul de mai sus.', 'Completare — nu e în caiet: concentrația molară') +
             K('warn', '<b>Verifică:</b> unitățile ($kJ$ / $J$ / $kcal$ și $g$ / $kg$) și că ai folosit coeficienții din ecuație. La gaze, în caiet: la <b>c.n.</b> (condiții normale: 0 °C și 1 atm) un mol de gaz ocupă $V_m = 22,4$ L. Nu le confunda cu condițiile standard (25 °C, lecția 8): la altă temperatură, volumul molar este altul.');
         }
       }
