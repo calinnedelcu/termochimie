@@ -4,7 +4,7 @@
 // și, la nivelul 4 („Foarte greu”), verificarea independentă `inst.check()` a fiecărei instanțe (substituire înapoi în sisteme, sume de căldură etc.).
 global.window = global; global.document = { createElement: () => ({}) };
 const base = require('path').join(__dirname, '..', 'assets', 'js') + '/';
-['core','ui','svgs','widgets-basic','widgets-calor','widgets-react','widgets-energy','widgets-hess','data-quiz','data-cards','problems','problems2','problems-hard-1','problems-hard-2','problems-hard-3'].forEach(f => require(base + f + '.js'));
+['core','ui','svgs','widgets-basic','widgets-calor','widgets-react','widgets-energy','widgets-hess','data-quiz','data-cards','problems','problems2','problems3','problems-hard-1','problems-hard-2','problems-hard-3'].forEach(f => require(base + f + '.js'));
 const T = global.T;
 let errors = 0, checked = 0;
 const bad = /\bNaN\b|undefined|Infinity|\[object|null/;

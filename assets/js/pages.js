@@ -209,7 +209,7 @@
       '<fieldset><legend>Probleme</legend><div class="check-grid">' +
       T.problemOrder.map(function (id) { return '<label><input type="checkbox" name="pr" value="' + id + '" checked> ' + T.problems[id].short + '</label>'; }).join('') +
       '</div><p style="margin:8px 0 0"><label>Câte probleme: <select class="inp" name="np"><option value="0">niciuna</option><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label></p></fieldset>' +
-      '<fieldset><legend>Dificultatea problemelor</legend><select class="inp" name="dif"><option value="mix" selected>Mixtă (ușoare, medii, dificile)</option><option value="3">Dificile</option><option value="4">Foarte grele (la tipurile 1–7)</option></select></fieldset>' +
+      '<fieldset><legend>Dificultatea problemelor</legend><select class="inp" name="dif"><option value="mix" selected>Mixtă (ușoare, medii, dificile)</option><option value="3">Dificile</option><option value="4">Foarte grele (la tipurile 1–7, 14 și 15)</option></select></fieldset>' +
       '<fieldset><legend>Timp</legend><select class="inp" name="time"><option value="0">fără limită</option><option value="15">15 minute</option><option value="30">30 de minute</option><option value="45">45 de minute</option></select></fieldset>' +
       '<button class="btn primary" type="submit">Începe testul</button></form>' +
       '<div id="testRun"></div><div id="testHist"></div></div>';
